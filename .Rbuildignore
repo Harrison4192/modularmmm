@@ -1,0 +1,11 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^\.github$
+^\.playwright-cli$
+^_pkgdown\.yml$
+^CONTRIBUTING[.]md$
+^docs$
+^pkgdown$
+^tools$
+^\.gitignore$
+^\.git$

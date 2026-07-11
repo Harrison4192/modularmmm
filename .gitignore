@@ -1,0 +1,10 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.playwright-cli/
+docs/
+revdep/
+*.Rcheck/
+*.tar.gz
+.DS_Store

@@ -1,0 +1,41 @@
+Package: modularmmm
+Title: Modular Marketing Mix Modeling Workflows
+Version: 0.1.0
+Authors@R:
+    person("Harrison", "Tietze", , "Harrison4192@users.noreply.github.com",
+           role = c("aut", "cre"))
+Description: A modular toolkit for specifying, validating, fitting, and
+    interpreting marketing mix models on panel or aggregate time-series data.
+    It provides configurable carryover and saturation transformations,
+    rolling-origin validation, regularized regression, contribution and
+    stability diagnostics, response curves, return-on-investment scenarios,
+    and constrained next-dollar budget allocation. Synthetic data generators
+    support reproducible tutorials without requiring proprietary data.
+License: MIT + file LICENSE
+URL: https://harrison4192.github.io/modularmmm/,
+    https://github.com/Harrison4192/modularmmm
+BugReports: https://github.com/Harrison4192/modularmmm/issues
+Depends:
+    R (>= 4.1.0)
+Imports:
+    cli,
+    dplyr,
+    ggplot2,
+    glmnet,
+    Matrix,
+    rlang,
+    stats,
+    tibble,
+    tidyr,
+    utils
+Suggests:
+    knitr,
+    pkgdown,
+    rmarkdown,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Config/Needs/website: pkgdown
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3

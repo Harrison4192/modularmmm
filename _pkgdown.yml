@@ -1,0 +1,102 @@
+url: https://harrison4192.github.io/modularmmm/
+
+template:
+  bootstrap: 5
+  bootswatch: flatly
+  includes:
+    in_header: |
+      <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312324A'/%3E%3Cpath d='M13 45V19h8l11 15 11-15h8v26h-8V31L32 46 21 31v14z' fill='%23EEF7FF'/%3E%3C/svg%3E">
+
+home:
+  title: Modular media mix modeling in R
+  description: >
+    Composable preparation, transformation, validation, diagnostics, response,
+    ROI, and budget-planning tools for media mix modeling.
+
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [search, github]
+  components:
+    intro:
+      text: Get started
+      href: articles/getting-started.html
+    articles:
+      text: Tutorials
+      menu:
+        - text: End-to-end modeling
+          href: articles/getting-started.html
+        - text: Budget planning
+          href: articles/budget-planning.html
+    github:
+      icon: fab fa-github
+      aria-label: GitHub
+      href: https://github.com/harrison4192/modularmmm
+
+reference:
+  - title: Synthetic data and specifications
+    desc: Create reproducible examples and declare a model.
+    contents:
+      - simulate_mmm_data
+      - mmm_channel
+      - mmm_spec
+  - title: Data preparation
+    desc: Validate and prepare panel data without hidden mutations.
+    contents:
+      - validate_mmm_data
+      - complete_mmm_panel
+      - add_outcome_controls
+      - prepare_mmm_data
+  - title: Transformations
+    desc: Reusable carryover, saturation, lag, and rolling features.
+    contents:
+      - adstock_geometric
+      - saturation_hill
+      - saturation_log1p
+      - lagged_rolling_mean
+  - title: Validation and modeling
+    desc: Rolling folds, model fitting, prediction, and performance metrics.
+    contents:
+      - rolling_origin_folds
+      - fit_mmm
+      - predict.modular_mmm
+      - summary.modular_mmm
+      - model_metrics
+      - collect_metrics
+      - compare_mmm_specs
+  - title: Channel evidence
+    desc: Stability, contribution, response, and return diagnostics.
+    contents:
+      - channel_stability
+      - channel_contributions
+      - decompose_mmm
+      - term_contributions
+      - response_curves
+      - channel_roi
+      - frequency_recommendations
+  - title: Budget planning
+    desc: Allocate a scenario budget under explicit constraints.
+    contents:
+      - optimize_mmm_budget
+      - budget_summary
+  - title: Visualization
+    contents:
+      - plot_mmm_fit
+      - plot_mmm_contributions
+      - plot_mmm_response
+  - title: Workflow
+    desc: Run the standard modules together.
+    contents:
+      - run_mmm
+
+articles:
+  - title: Tutorials
+    navbar: Tutorials
+    contents:
+      - getting-started
+      - budget-planning
+
+footer:
+  structure:
+    left: developed_by
+    right: built_with

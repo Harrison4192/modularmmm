@@ -1,0 +1,150 @@
+---
+title: "Getting started with modularmmm"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with modularmmm}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 7,
+  fig.height = 4
+)
+```
+
+`modularmmm` separates an MMM workflow into small pieces: synthetic data,
+validation, transformation, rolling validation, model fitting, channel
+evidence, and decision scenarios. This tutorial runs the standard path with
+generated weekly panel data.
+
+The estimates in this tutorial are associational. They demonstrate the package
+workflow; they do not establish that changing a channel causes the estimated
+change in the outcome.
+
+## Generate a reproducible panel
+
+```{r}
+library(modularmmm)
+
+panel <- simulate_mmm_data(
+  n_units = 8,
+  n_weeks = 64,
+  seed = 2026
+)
+
+head(panel)
+```
+
+The synthetic panel has one row per `unit_id` and `week`, three non-negative
+channel columns, an `outcome`, and a `market_index` control. The same seed always
+produces the same data.
+
+## Declare channel behavior
+
+Each channel can have its own carryover and saturation assumptions.
+
+```{r}
+channels <- list(
+  mmm_channel(
+    "channel_a",
+    adstock = 0.55,
+    saturation = "hill",
+    half_saturation = 0.45,
+    slope = 1.4
+  ),
+  mmm_channel(
+    "channel_b",
+    adstock = 0.25,
+    saturation = "log1p"
+  ),
+  mmm_channel(
+    "channel_c",
+    adstock = 0,
+    saturation = "none"
+  )
+)
+
+spec <- mmm_spec(
+  outcome = "outcome",
+  id = "unit_id",
+  date = "week",
+  channels = channels,
+  controls = "market_index",
+  lambda = 0.1
+)
+
+spec
+```
+
+`adstock` is the geometric decay from one week to the next. A value of zero
+means no carryover. Hill saturation uses `half_saturation` and `slope` to
+describe a bounded response shape; `log1p` is a simpler diminishing-return
+transform.
+
+## Validate and prepare explicitly
+
+```{r}
+validate_mmm_data(panel, spec)
+
+prepared <- prepare_mmm_data(panel, spec)
+head(prepared)
+```
+
+Use `complete_mmm_panel()` before fitting if unit-week combinations are missing.
+Columns explicitly supplied through `fill` are set to zero on newly created
+rows, but the function does not invent missing outcomes. `add_outcome_controls()`
+creates lagged-only outcome features when that assumption is appropriate for the
+application.
+
+## Fit with rolling-origin validation
+
+```{r}
+fit <- fit_mmm(panel, spec, min_train = 36, assess = 8, skip = 8)
+summary(fit)
+```
+
+Every assessment window follows its training window in time. That ordering is
+important: future observations never train a model used to predict the past.
+
+```{r}
+fit_metrics <- model_metrics(panel$outcome, predict(fit))
+fit_metrics
+
+plot_mmm_fit(fit)
+```
+
+Training fit is useful for orientation, while the fold metrics in `summary(fit)`
+are the stronger check of generalization.
+
+## Build channel evidence
+
+```{r}
+stability <- channel_stability(fit)
+stability
+
+contributions <- channel_contributions(fit)
+head(contributions)
+
+plot_mmm_contributions(fit)
+```
+
+Stability and contribution are complementary. A large contribution is not a
+strong planning signal when estimates change sign or magnitude across time
+folds. Review both before creating response or ROI scenarios.
+
+## What to validate next
+
+A production analysis should add domain-specific checks:
+
+- compare plausible transform settings rather than selecting only the best fit;
+- inspect channel overlap and the amount of observed support behind each curve;
+- stress-test costs, constraints, and uncertain coefficients;
+- check whether important omitted events could explain the same outcome pattern;
+- validate material recommendations with prospective experiments where feasible.
+
+The [budget-planning tutorial](budget-planning.html) continues from model
+evidence to constrained allocation scenarios.
